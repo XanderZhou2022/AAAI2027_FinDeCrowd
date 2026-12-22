@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Evidence Crowding: Diagnosing and Mitigating Constraint-Induced Displacement in Retrieval-Augmented Generation · AAAI 2027</title>
+  <meta name="description" content="FinDeCrowd brings supporting evidence back into the top ten by spotting passages that match the topic but report the wrong period, segment, or metric.">
+  <meta name="theme-color" content="#155ca0">
+  <link rel="canonical" href="https://xanderzhou2022.site/AAAI2027_FinDeCrowd/">
+  <meta property="og:title" content="Financial Evidence Crowding: Diagnosing and Mitigating Constraint-Induced Displacement in Retrieval-Augmented Generation">
+  <meta property="og:description" content="FinDeCrowd brings supporting evidence back into the top ten by spotting passages that match the topic but report the wrong period, segment, or metric.">
+  <meta property="og:image" content="https://xanderzhou2022.site/AAAI2027_FinDeCrowd/assets/overview.png">
+  <meta property="og:url" content="https://xanderzhou2022.site/AAAI2027_FinDeCrowd/">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Financial Evidence Crowding: Diagnosing and Mitigating Constraint-Induced Displacement in Retrieval-Augmented Generation">
+  <meta name="citation_author" content="Yixi Zhou">
+  <meta name="citation_author" content="Jiayi Yin">
+  <meta name="citation_author" content="Fan Zhang">
+  <meta name="citation_author" content="Xiangyi He">
+  <meta name="citation_author" content="Haipeng Zhang">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="Second Workshop on New Frontiers in Information Retrieval (FrontierIR) at AAAI 2027">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.35782">
+  <meta name="citation_arxiv_id" content="2609.35782">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/x-bibtex" href="assets/citation.bib" title="BibTeX">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="static/fonts/outfit-latin.woff2">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/index.js"></script>
+</head>
+<body id="top">
+<a href="#overview" class="skip">Skip to overview</a>
+<nav class="navbar" aria-label="Paper sections">
+  <div class="container">
+    <div class="navbar-brand">
+      <a class="navbar-item brand-mark" href="#top">
+        <img src="static/images/favicon.svg" alt="" width="28" height="28"> FinDeCrowd
+      </a>
+      <button type="button" class="navbar-burger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-navbar" data-target="main-navbar">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div id="main-navbar" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#overview">Overview</a>
+        <a class="navbar-item" href="#method">Method</a>
+        <a class="navbar-item" href="#results">Results</a>
+        <a class="navbar-item" href="#BibTeX">BibTeX</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main>
+  <header class="hero publication-header">
+    <div class="hero-body has-text-centered">
+      <p class="publication-kicker">AAAI 2027 <span>·</span> FrontierIR Workshop</p>
+      <h1 class="publication-title"><span class="project-wordmark">Financial Evidence Crowding<span class="sr-only">:</span></span> Diagnosing and Mitigating Constraint-Induced Displacement in Retrieval-Augmented Generation</h1>
+      <div class="publication-authors">
+        <span class="author-block"><a href="https://xanderzhou2022.site/">Yixi Zhou</a><sup>1,*</sup>,</span>
+        <span class="author-block">Jiayi Yin<sup>2,*</sup>,</span>
+        <span class="author-block">Fan Zhang<sup>3</sup>,</span>
+        <span class="author-block">Xiangyi He<sup>1</sup>,</span>
+        <span class="author-block">Haipeng Zhang<sup>1,†</sup></span>
+
+      </div>
+      <div class="publication-affiliations">
+        <span><sup>1</sup> ShanghaiTech University</span>
+        <span><sup>2</sup> University of Wisconsin–Madison</span>
+        <span><sup>3</sup> The University of Tokyo</span>
+
+      </div>
+      <div class="publication-notes"><span><sup>*</sup> Equal contribution</span> <span><sup>†</sup> Corresponding author</span></div>
+      <div class="publication-links">
+        <a class="button is-rounded primary" href="https://arxiv.org/pdf/2609.35782"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M8 12h4M8 16h8"/></svg>Paper PDF</a>
+        <a class="button is-rounded" href="https://arxiv.org/abs/2609.35782"><svg aria-hidden="true"  viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#B31B1B" d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>arXiv</a>
+        <a class="button is-rounded" href="https://github.com/XanderZhou2022/AAAI2027_FinDeCrowd"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.52 7.52 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+GitHub</a>
+        <a class="button is-rounded" href="#BibTeX"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M4 5h6v7c0 4-2 6-5 7m-1-14v7h6M14 5h6v7c0 4-2 6-5 7m-1-14v7h6"/></svg>Cite</a>
+      </div>
+      <p class="hero-summary">FinDeCrowd brings supporting evidence back into the top ten by spotting passages that match the topic but report the wrong period, segment, or metric.</p>
+    </div>
+  </header>
+
+  <figure class="teaser">
+    <a href="assets/overview.png" aria-label="Enlarge figure. FinDeCrowd scores a fixed set of passages, checks financial constraints and nearby competitors, then decides whether to adjust the ranking or preserve the original order." class="figure-panel">
+      <img src="assets/overview.png" alt="FinDeCrowd scores a fixed set of passages, checks financial constraints and nearby competitors, then decides whether to adjust the ranking or preserve the original order." width="2550" height="1435">
+      <span class="expand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M10 6v8M6 10h8M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></span>
+    </a>
+    <figcaption>FinDeCrowd-RAG uses financial constraints and similarities among passages to adjust relevance scores. A gate decides when to keep the original ranking.</figcaption>
+  </figure>
+  <section id="overview" class="section reading">
+    <h2>Overview</h2>
+    <p>A question asks for a company’s quarterly revenue. The search engine finds the right figure, but passages about other quarters fill the ten slots available to the assistant. We call this financial evidence crowding. Across 400 FinDER questions with 30 distractors each, passages that conflicted with the question’s constraints pushed supporting evidence down 3.34 positions on average compared with equally challenging passages that respected those constraints.</p>
+
+  </section>
+  <section id="method" class="section method-section">
+    <div class="content-width">
+      <h2>How FinDeCrowd reranks financial evidence</h2>
+      <ol class="feature-grid">
+        <li><span class="index" aria-hidden="true">01</span><h3>Isolate the conflict</h3><p>FinDeCrowd-Stress compares two sets of equally challenging distractors for the same question, holding the supporting passage, ranking model, and context budget fixed.</p></li>
+        <li><span class="index" aria-hidden="true">02</span><h3>Score the competition</h3><p>FinDeCrowd-RAG checks each passage against the question’s financial constraints and measures how closely its wording resembles that of its five nearest competitors.</p></li>
+        <li><span class="index" aria-hidden="true">03</span><h3>Choose the order</h3><p>A gate predicts whether adjusting the scores will move supporting passages closer to the top. It keeps the original ranking when it predicts no gain.</p></li>
+
+      </ol>
+    </div>
+  </section>
+  <section id="results" class="section reading">
+    <p class="eyebrow">Results</p>
+    <h2>Reranking recovered evidence in 53 of 80 crowded cases</h2>
+    <p>On the global FinDER index, 184 questions had supporting evidence in positions 11 through 100 and none in the top ten. Conflicting passages accounted for 80 of those misses. Gated reranking raised Recall@10 from 42.0% to 49.2% across all 571 questions while keeping the same 100 candidates per question.</p>
+    <table >
+      <caption>Recall@10 on controlled FinDER candidate sets. Each ranker uses the same passages before and after correction. Here the correction runs on every question.</caption>
+      <thead><tr><th scope="col">Base ranker</th><th scope="col">Original</th><th scope="col">FinDeCrowd-RAG</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Frozen BGE</th><td>75.7%</td><td>90.2%</td></tr>
+        <tr><th scope="row">Fine-tuned BGE</th><td>84.9%</td><td>91.4%</td></tr>
+        <tr><th scope="row">Qwen3-Reranker-4B</th><td>84.2%</td><td>90.9%</td></tr>
+        <tr><th scope="row">REARANK-7B</th><td>84.7%</td><td>91.1%</td></tr>
+
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section reading" id="BibTeX">
+    <div class="citation-bar">
+      <h2>BibTeX</h2>
+      <a class="cite-btn" href="assets/citation.bib" download="FinDeCrowd.bib"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>.bib</a>
+      <button class="cite-btn" type="button" data-copy-target="bibtex-code"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M9 9H21V21H9zM15 6V3H3v12h3"/></svg><span aria-live="polite">Copy</span></button>
+    </div>
+    <pre><code id="bibtex-code">@inproceedings{zhou2026findecrowd,
+  title = {Financial Evidence Crowding: Diagnosing and Mitigating Constraint-Induced Displacement in Retrieval-Augmented Generation},
+  author = {Zhou, Yixi and Yin, Jiayi and Zhang, Fan and He, Xiangyi and Zhang, Haipeng},
+  booktitle = {Second Workshop on New Frontiers in Information Retrieval (FrontierIR) at AAAI 2027},
+  year = {2027},
+  month = feb,
+  address = {Montreal, Canada},
+  eprint = {2609.35782},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.IR},
+  url = {https://arxiv.org/abs/2609.35782}
+}</code></pre>
+  </section>
+</main>
+<footer>
+  <a href="https://xanderzhou2022.site/">Yixi Zhou</a>
+  <a href="mailto:yxzhou@comp.hkbu.edu.hk">yxzhou@comp.hkbu.edu.hk</a>
+  <a href="https://github.com/XanderZhou2022/AAAI2027_FinDeCrowd">GitHub <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</footer>
+<button id="scroll-top-button" type="button" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+<dialog id="viewer" aria-label="Enlarged figure">
+  <form method="dialog"><a id="original" target="_blank" rel="noopener">Original <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M6 18 18 6M6 6h12v12"/></svg></a><button aria-label="Close figure"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form>
+  <div class="zoom-area"><img alt=""></div>
+</dialog>
+</body>
+</html>
